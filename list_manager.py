@@ -1,19 +1,28 @@
+
 my_list = []
 
 def initialize_list():
-    pass
+    global my_list
+    my_list = []
 
 def get_list():
-    pass
+    return my_list
 
 def add_to_list(item):
-    pass
+    my_list.append(item)
 
 def remove_from_list(item):
-    pass
+    if item not in my_list:
+        raise ValueError("Item not found in list")
+    my_list.remove(item)
 
 def replace_item_in_list(item, replacement):
-    pass
+    if item not in my_list:
+        raise ValueError("Item not found in list")
+    index = my_list.index(item)
+    my_list[index] = replacement
 
 def get_item_at_position(position):
-    pass
+    if position < 1 or position > len(my_list):
+        raise ValueError("Invalid position")
+    return my_list[position - 1]
